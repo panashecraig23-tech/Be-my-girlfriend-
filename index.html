@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Kefilwe Setlhabi</title>
+    <style>
+        :root {
+            --obsidian: #0a0a0a;
+            --parchment: #fdfaf0;
+            --gold: #c5a059;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--obsidian);
+            color: var(--parchment);
+            font-family: 'Georgia', serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Login Screen Styles */
+        #login-screen {
+            text-align: center;
+            transition: opacity 1s ease-out;
+        }
+
+        #login-screen p {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--gold);
+            color: var(--parchment);
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 10px;
+            outline: none;
+            width: 250px;
+            letter-spacing: 2px;
+        }
+
+        /* Main Content Styles (Hidden initially) */
+        #main-content {
+            display: none;
+            opacity: 0;
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+            transition: opacity 2s ease-in;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .proposal-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        button {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--parchment);
+            padding: 12px 35px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: 0.4s;
+        }
+
+        button:hover {
+            background: var(--gold);
+            color: var(--obsidian);
+        }
+
+        #success-msg {
+            display: none;
+            color: var(--gold);
+            margin-top: 30px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <p>Access Required</p>
+        <input type="password" id="password" placeholder="••••••••" oninput="checkPassword()">
+    </div>
+
+    <div id="main-content">
+        <p style="letter-spacing: 5px; color: var(--gold);">TO KEFILWE SETLHABI</p>
+        <div class="proposal-text">
+            "Some things are meant to be shared only between us. 
+            From the moment our names became one, the direction felt clear."
+        </div>
+        <h1>Will you be my girlfriend?</h1>
+        
+        <div class="btn-group">
+            <button onclick="revealSuccess()">YES</button>
+            <button onclick="revealSuccess()">ABSOLUTELY</button>
+        </div>
+        <div id="success-msg">It's official. ❤️</div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('password').value;
+            // Case-insensitive check for "Fonashe"
+            if (pass.toLowerCase() === 'fonashe') {
+                const login = document.getElementById('login-screen');
+                const content = document.getElementById('main-content');
+                
+                login.style.opacity = '0';
+                setTimeout(() => {
+                    login.style.display = 'none';
+                    content.style.display = 'block';
+                    setTimeout(() => {
+                        content.style.opacity = '1';
+                    }, 50);
+                }, 1000);
+            }
+        }
+
+        function revealSuccess() {
+            document.querySelector('.btn-group').style.display = 'none';
+            document.getElementById('success-msg').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
